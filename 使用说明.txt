@@ -1,0 +1,75 @@
+传奇最新发布网站 · 部署与维护说明
+========================================
+域名：https://cqsfgame.github.io
+站长QQ：768650807
+备案号：豫ICP备2024046820号
+生成日期：2026-12-07
+
+一、文件说明（全部与 index.html 平铺在同一目录）
+----------------------------------------
+index.html        首页（核心词：传奇最新发布网站）
+fabu.html         发布指南栏目页（5 篇）
+banben.html       版本解析栏目页（4 篇）
+gonglue.html      玩法攻略栏目页（7 篇）
+xinshou.html      新手指南栏目页（2 篇）
+zixun.html        行业资讯栏目页（2 篇）
+about.html        关于本站 / 联系方式 / 免责声明
+404.html          404 页（已在 robots.txt 中禁止抓取）
+*.html            20 篇原创文章正文页（文件名即拼音 slug）
+style.css         全站样式（浅色纸本杂志风）
+main.js           返回顶部等轻量交互
+sitemap.xml       站点地图（27 条 URL）
+robots.txt        爬虫规则（放行百度、360，屏蔽 404）
+.nojekyll         关闭 GitHub Pages 的 Jekyll，保证文件原样输出
+使用说明.txt      本文件，上传时可不上传
+
+二、部署到 GitHub Pages
+----------------------------------------
+1. 新建仓库，仓库名必须是：cqsfgame.github.io
+   （只有这个仓库名，访问地址才是 https://cqsfgame.github.io）
+2. 把除“使用说明.txt”以外的所有文件上传到仓库根目录，不要建子文件夹。
+3. 仓库 Settings → Pages → Source 选择 Deploy from a branch，
+   Branch 选 main，目录选 / (root)，保存。
+4. 等 1–3 分钟，访问 https://cqsfgame.github.io/ 检查：
+   首页、任意文章页、404 页是否正常，手机端是否横向溢出。
+5. 确认 sitemap 可访问：https://cqsfgame.github.io/sitemap.xml
+
+三、提交搜索引擎（收录关键步骤）
+----------------------------------------
+百度：
+1. 打开 百度搜索资源平台 → 用户中心 → 添加网站，验证方式选“HTML 标签验证”，
+   把给出的 meta 标签粘贴到 index.html 的 </head> 前，上传后再点验证。
+2. 验证通过后进入“普通收录 → 资源提交 → sitemap”，提交
+   https://cqsfgame.github.io/sitemap.xml
+3. 再用“手动提交”每天提交 5–10 条新文章 URL，新站前期保持每天更新。
+360：
+1. 打开 360 站长平台 → 站点管理 → 添加站点，同样用文件或 meta 验证。
+2. 在“数据提交 → sitemap”提交同一个 sitemap.xml。
+3. 360 对原创、更新频率敏感，建议固定每天 08:00、20:00 两次更新。
+
+四、日常更新怎么做
+----------------------------------------
+· 更新开服表：编辑 index.html 与 fabu.html 中 <table class="srv"> 内的行，
+  每行格式为：区服名称 / 版本 / 开区时间 / 线路 / 状态，复制一行改文字即可。
+· 新增文章：复制任意一篇文章页（如 gonglue-heji.html），改 <title>、
+  description、keywords、canonical、<h1> 和正文，文件名改成新的拼音名；
+  再在 index.html 的“全部文章”列表和对应栏目页里加一条链接。
+· 发布时间：页面里的 2026-12-07 请按实际更新日期替换（正文、页脚、sitemap 的 lastmod）。
+· 新增文章后，记得把新 URL 加进 sitemap.xml。
+
+五、SEO 已内置的项目
+----------------------------------------
+· 每页独立 title / description / keywords，首页 title 以核心词开头
+· 每页 canonical 均指向 cqsfgame.github.io 正式地址
+· 首页 WebSite 结构化数据；栏目页 CollectionPage；文章页 Article + BreadcrumbList
+· 面包屑导航、上一篇/下一篇、相关阅读、侧栏最新发布——全站内链互通
+· 语义化标签（header/main/article/aside/footer）、单 H1、H2 分节
+· 移动端自适应，无横向滚动，图片/表格可横向滑动
+· 全静态、无数据库、无外链 JS，百度与 360 抓取成本低
+
+六、注意事项
+----------------------------------------
+· 开服表中的区名与时间为示例数据，上线前请替换成真实信息，避免误导。
+· 友情链接共 5 个，按需求写入页脚；如需增删，改页脚 .foot-friend 区块即可。
+· 备案号已放在页脚并链接到 beian.miit.gov.cn。
+· 本站定位为信息整理与内容分享，不提供下载、不代充，页脚已写明免责声明。
